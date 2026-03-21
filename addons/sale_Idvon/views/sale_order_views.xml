@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Добавляем поля в блок «Основная информация» -->
+            <xpath expr="//sheet//group[1]" position="inside">
+                <field name="responsible_id"/>
+                <field name="new_field"
+                       attrs="{
+                           'readonly': [('state', 'in', ['sent'])],
+                           'invisible': [('state', '=', 'sale')]
+                       }"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
