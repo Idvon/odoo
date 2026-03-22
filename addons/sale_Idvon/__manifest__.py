@@ -11,7 +11,6 @@
         'security/ir.model.access.csv',
         'views/sale_order_views.xml',
         'report/sale_order_report.xml',
-        'data/master_data.xml',
     ],
     'installable': True,
     'application': False,

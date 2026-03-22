@@ -6,13 +6,11 @@
         <field name="inherit_id" ref="sale.view_order_form"/>
         <field name="arch" type="xml">
             <!-- Добавляем поля в блок «Основная информация» -->
-            <xpath expr="//sheet//group[1]" position="inside">
-                <field name="responsible_id"/>
-                <field name="new_field"
-                       attrs="{
-                           'readonly': [('state', 'in', ['sent'])],
-                           'invisible': [('state', '=', 'sale')]
-                       }"/>
+            <xpath expr="//sheet//group[1]" position="after">
+                <group>
+                    <field string="Ответственный за выдачу товара" name="responsible_id"/>
+                    <field name="new_field" readonly="state in ['sent']"/>
+                </group>
             </xpath>
         </field>
     </record>

@@ -18,6 +18,11 @@ class SaleOrder(models.Model):
         help='Custom field with special rules',
     )
 
+    @api.depends('responsible_id')
+    def _depends_responsible_id(self):
+        if not self.responsible_id:
+            return
+
     @api.model
     def _generate_random_string(self, length=10):
         return ''.join(random.choices(string.ascii_letters, k=length))
