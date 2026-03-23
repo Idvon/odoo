@@ -2,7 +2,7 @@
 
 {
     'name': 'odoo_Idvon',
-    'version': '18.0.1.0.0',
+    'version': '18.0.2.0.0',
     'category': 'Sales',
     'summary': 'Custom fields for Quotations',
     'author': 'Idvon',
@@ -10,7 +10,7 @@
     'data': [
         'security/ir.model.access.csv',
         'views/sale_order_views.xml',
-        'report/sale_order_report.xml',
+        'report/sale_report_views.xml',
     ],
     'installable': True,
     'application': False,

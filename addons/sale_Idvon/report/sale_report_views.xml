@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<template id="field_custom_report" inherit_id="sale.report_saleorder_document">
+    <xpath expr="//div[contains(@class, 'page')]//table[1]" position="before">
+        <t t-foreach="docs" t-as="o">
+            <div class="oe_structure" t-if="o.new_field">
+                <strong>New Field:</strong> <span t-esc="o.new_field"/>
+            </div>
+            <div class="oe_structure" t-else="">
+                <strong>Поле New Field пустое!!!</strong>
+            </div>
+        </t>
+    </xpath>
+</template>
+</odoo>

@@ -9,7 +9,7 @@
             <xpath expr="//sheet//group[1]" position="after">
                 <group>
                     <field string="Ответственный за выдачу товара" name="responsible_id"/>
-                    <field name="new_field" readonly="state in ['sent']"/>
+                    <field name="new_field" invisible="state == 'sale'" readonly="state in ['sent']"/>
                 </group>
             </xpath>
         </field>
